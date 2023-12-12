@@ -1,1 +1,1 @@
-# Define the correct environment for a Mod
+It's important to define the correct environment for a Mod to make sure a client-side mod is not crashing a server or in rare cases that a server-side mod is not crashing a client
