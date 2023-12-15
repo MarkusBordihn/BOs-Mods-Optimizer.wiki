@@ -22,10 +22,15 @@ on the version number and other information.
 
 ## Why is this mod needed ?
 
-Unfortunately there are a lot of mods which are not defining the client and server side correctly or
-using version numbers which are not following the sem-versioning rules.
-This means it's hard to for the mod pack creator to create a mod pack which is working on the client
-and server side without checking any single mod.
+Regrettably, numerous mods face issues with accurately defining whether they belong to the client or
+server side, and some even deviate from adhering to semantic versioning rules. 
+As a result, mod pack creators encounter challenges when attempting to construct a mod pack that 
+seamlessly functions on both the client and server side without individually verifying each mod.
+
+Moreover, when updating mods on the server side, there is typically no built-in duplicate check.
+Consequently, the `mods` folder may accumulate multiple versions of the same mod, necessitating
+manual intervention to either manage these duplicates or resort to deleting the entire `mods` folder
+before initiating the mod update.
 
 ## Can I classify specific mods ?
 

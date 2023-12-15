@@ -1,4 +1,4 @@
-# Define the correct environment for a Mod.
+# Define the correct environment for a Mod
 
 It's important to define the correct environment for a Mod to make sure a client-side mod is not
 crashing a server or in rare cases that a server-side mod is not crashing a client.
@@ -16,7 +16,7 @@ For Forge there are two options to define the correct environment for a mod.
 The 'mods.toml' file is located inside the `META-INF` folder of the mod jar file.
 Its includes the dependencies and the environment for the mod.
 
-There is normally an dependency section for `forge` and `minecraft` which allows to define the
+There is normally a dependency section for `forge` and `minecraft` which allows to define the
 correct side for the mod.
 
 Example:
@@ -51,7 +51,7 @@ See: https://docs.minecraftforge.net/en/1.20.x/gettingstarted/modfiles/
 
 The `displayTest` annotation is used to show a warning message if the mod is loaded on the wrong
 side.
-This is mostly used on servers to show you an warning message before you are connecting to the
+This is mostly used on servers to show you a warning message before you are connecting to the
 server.
 
 You can define the `displayTest` inside the `mods.toml` file like:
