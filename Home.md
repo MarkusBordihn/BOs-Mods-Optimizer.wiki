@@ -23,8 +23,8 @@ on the version number and other information.
 ## Why is this mod needed ?
 
 Regrettably, numerous mods face issues with accurately defining whether they belong to the client or
-server side, and some even deviate from adhering to semantic versioning rules. 
-As a result, mod pack creators encounter challenges when attempting to construct a mod pack that 
+server side, and some even deviate from adhering to semantic versioning rules.
+As a result, mod pack creators encounter challenges when attempting to construct a mod pack that
 seamlessly functions on both the client and server side without individually verifying each mod.
 
 Moreover, when updating mods on the server side, there is typically no built-in duplicate check.
