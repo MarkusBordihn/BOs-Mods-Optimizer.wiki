@@ -2,7 +2,7 @@
 
 The configuration file `config/mods_optimizer/mods.toml` allows you to define the client and server
 side for specific mods.
-Furthermore is allows you to enable the debug mode for easier troubleshooting and testing.
+Furthermore is allowing you to enable the debug mode for easier troubleshooting and testing.
 
 ## Classify mods
 
