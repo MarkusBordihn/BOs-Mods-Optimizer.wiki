@@ -121,3 +121,35 @@ The `environment` parameter can be `client`, `server` or `*`:
 - `server` Runs on the server side for server side mods.
 
 See: https://fabricmc.net/wiki/documentation:fabric_mod_json_spec
+
+### Quilt
+
+For Quilt the mod environment is defined inside the `quilt.mod.json` file in the `minecraft`
+section.
+
+Example:
+
+```json
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "group": "org.quiltmc",
+    "id": "example_mod",
+    "metadata": {
+      "name": "Quilt Example Mod",
+      "description": "An example mod for the Quilt ecosystem."
+    }
+  },
+  "minecraft": {
+    "environment": "client"
+  }
+}
+```
+
+The `environment` parameter can be `client`, `dedicated_server` or `*`:
+
+- `*` Runs everywhere. Default for client and server mods.
+- `client` Runs on the client side for client side mods.
+- `dedicated_server` Runs on the server side for server side mods.
+
+See: https://github.com/QuiltMC/rfcs/blob/main/specification/0002-quilt.mod.json.md#the-minecraft-field

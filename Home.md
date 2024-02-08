@@ -5,8 +5,8 @@ This is done by renaming / moving mods which are incompatible or not needed on t
 
 ## How does it work ?
 
-The Mods Optimizer is reading all `.jar` files in the `mods` folder and reading
-the `mods.toml`, `fabric.mod.json` and `META-INF/mods.toml` files and the `MANIFEST.MF` file.
+The Mods Optimizer is reading all `.jar` files in the `mods` folder and reading the `mods.toml`,
+`fabric.mod.json`, `quilt.mod.json` and `META-INF/mods.toml` files and the `MANIFEST.MF` file.
 With this information the Mods Optimizer is able to classify the mods for the client and server
 side.
 
@@ -62,7 +62,7 @@ The Adaptive Performance Tweaks Mod Module is only using the file name to classi
 This means it's not possible to classify mods which are not following the naming conventions or
 using version numbers which could be not corrected.
 
-The Mods Optimizer is reading the `META-INF/mods.toml`, `fabric.mod.json` and `MANIFEST.MF` file to
-classify the mods.
+The Mods Optimizer is reading the `META-INF/mods.toml`, `fabric.mod.json`, `quilt.mod.json` and
+`MANIFEST.MF` file to classify the mods.
 This is more accurate and future proofed and will also work with mods which are not following the
 naming conventions or using version numbers which could be not corrected.
