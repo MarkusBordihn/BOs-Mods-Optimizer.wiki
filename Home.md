@@ -1,43 +1,68 @@
-# Welcome to the Mods Optimizer Wiki 📖
+# 📖 Welcome to the **Mods Optimizer** Wiki
 
-The Mods Optimizer is a Minecraft mod which automatically optimize the mods in the mod folder.
-This is done by renaming / moving mods which are incompatible or not needed on the server side.
+**Mods Optimizer** is a powerful Minecraft utility mod that helps you **automatically clean up and
+organize your `mods` folder** by:
 
-## How does it work ?
+- 🧹 Removing duplicate mod versions
+- 🛠 Renaming or moving incompatible client-only mods from the server
+- ⚙ Classifying mods into client-side, server-side, or both
 
-The Mods Optimizer is reading all `.jar` files in the `mods` folder and reading the `mods.toml`,
-`fabric.mod.json`, `quilt.mod.json` and `META-INF/mods.toml` files and the `MANIFEST.MF` file.
-With this information the Mods Optimizer is able to classify the mods for the client and server
-side.
+Whether you're maintaining a personal modpack or a multiplayer server, Mods Optimizer helps ensure
+everything runs smoothly and cleanly.
 
-In the case there are not enough information available the Mods Optimizer will use an internal list
-of known mods to classify the mods.
+## ⚙️ How Does It Work?
 
-If the mod is used on a server all client related mods will be automatically renamed
-to `???.client`.
-The mod is mostly helpful if it is used on the server and the client side.
+Mods Optimizer scans all `.jar` files inside the `mods` folder and analyzes metadata from:
 
-Additionally, the Mods Optimizer is cleaning up duplicated files, by removing older versions based
-on the version number and other information.
+- `mods.toml`
+- `fabric.mod.json`
+- `quilt.mod.json`
+- `META-INF/MANIFEST.MF`
 
-## Why is this mod needed ?
+Based on this data, it classifies mods as either:
 
-Regrettably, numerous mods face issues with accurately defining whether they belong to the client or
-server side, and some even deviate from adhering to semantic versioning rules.
-As a result, mod pack creators encounter challenges when attempting to construct a mod pack that
-seamlessly functions on both the client and server side without individually verifying each mod.
+- 🖥 Client-only
+- 🌐 Server-only
+- 🔁 Both (default)
 
-Moreover, when updating mods on the server side, there is typically no built-in duplicate check.
-Consequently, the `mods` folder may accumulate multiple versions of the same mod, necessitating
-manual intervention to either manage these duplicates or resort to deleting the entire `mods` folder
-before initiating the mod update.
+If not enough metadata is available, the mod uses a built-in **internal list of known mods** to
+determine classification.
 
-## Can I classify specific mods ?
+When used on a **server**, client-only mods will automatically be renamed to:
 
-Yes, you can edit the config file `config/mods_optimizer/mods.toml` and add mod ids to classify them
-for the client and server side.
+```shell
+???.client
+```
 
-Example:
+It also identifies **older versions of mods** and removes them based on version numbers and known
+patterns.
+
+## ❓ Why Is This Mod Needed?
+
+Many Minecraft mods:
+
+- ❌ Don't clearly specify whether they run on client or server
+- 🔢 Don't follow semantic versioning correctly
+- ⚠ Cause issues when multiple versions exist in the same folder
+
+This creates extra work for **modpack creators** and **server owners**, who have to manually:
+
+- Verify mod compatibility
+- Remove outdated files
+- Keep mods organized and synchronized across client and server
+
+Mods Optimizer solves this **automatically** — saving time, preventing crashes, and reducing
+frustration.
+
+## 🛠 Can I Classify Specific Mods Myself?
+
+Yes! You can override or extend the classification system using the configuration file:
+
+```plaintext
+config/mods_optimizer/mods.toml
+```
+
+### Example:
 
 ```toml
 [Mods]
@@ -50,19 +75,35 @@ server_side_mod_id = "server"
 eatinganimation = "client"
 ```
 
-## How can I update the internal list of known mods ?
+Available values:
 
-Just delete the file `config/mods_optimizer/mods.toml` file and restart the game / server.
-This will force the Mods Optimizer to read all mods again and create a
-new `config/mods_optimizer/mods.toml` file.
+- `"client"` → Loaded only on the client side
+- `"server"` → Loaded only on the server side
+- `"default"` → Loaded on both sides
 
-## What's the difference to the Adaptive Performance Tweaks Mod Module ?
+## 🔄 How Do I Refresh the Internal Mod List?
 
-The Adaptive Performance Tweaks Mod Module is only using the file name to classify the mods.
-This means it's not possible to classify mods which are not following the naming conventions or
-using version numbers which could be not corrected.
+To regenerate the internal mod list:
 
-The Mods Optimizer is reading the `META-INF/mods.toml`, `fabric.mod.json`, `quilt.mod.json` and
-`MANIFEST.MF` file to classify the mods.
-This is more accurate and future proofed and will also work with mods which are not following the
-naming conventions or using version numbers which could be not corrected.
+1. ❌ Delete the file:
+   ```plaintext
+   config/mods_optimizer/mods.toml
+   ```
+2. 🔁 Restart the game or server.
+
+Mods Optimizer will then re-scan all installed mods and create a new configuration file.
+
+## 🔍 How Is This Different From Adaptive Performance Tweaks (APT)?
+
+The **Adaptive Performance Tweaks (APT)** module uses **file name patterns only** to classify
+mods.  
+That means:
+
+- ❌ Mods with irregular names or non-standard version formats might be misclassified
+- ❌ It can’t read mod metadata for accurate classification
+
+In contrast, **Mods Optimizer**:
+
+- ✅ Reads actual metadata from `mods.toml`, `fabric.mod.json`, `quilt.mod.json`, and `MANIFEST.MF`
+- ✅ Works with mods regardless of their naming convention
+- ✅ Is more **reliable**, **accurate**, and **future-proof**
