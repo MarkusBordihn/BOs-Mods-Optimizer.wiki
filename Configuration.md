@@ -23,6 +23,7 @@ It contains categorized mod IDs based on their intended usage:
 
 ```json
 {
+  "description": "Automatically updated database. Please make changes only in mods-database-override.json",
   "lastUpdated": "2025-05-09T18:00:01Z",
   "server": [
     "server_side_mod_id"
@@ -35,6 +36,43 @@ It contains categorized mod IDs based on their intended usage:
   ]
 }
 ```
+
+⚠️ **Important:** Do not manually edit this file! Your changes will be overwritten during the next
+automatic update.
+Use `mods-database-override.json` instead for custom classifications.
+
+### 🔸 `mods-database-override.json`
+
+This file is located at:
+
+```
+config/mods_optimizer/mods-database-override.json
+```
+
+Use this file to override or add custom mod classifications:
+
+```json
+{
+  "description": "Override entries from mods-database.json. This file is never modified automatically.",
+  "server": [
+    "my-custom-server-mod"
+  ],
+  "client": [
+    "my-custom-client-mod"
+  ],
+  "both": [
+    "my-custom-both-mod"
+  ]
+}
+```
+
+✅ **This file is never modified automatically** - your changes are safe!
+
+🔄 **Override behavior:**
+
+* Entries in this file take priority over `mods-database.json`
+* If a mod is listed in both files, the override wins
+* Changes are logged on startup for transparency
 
 🧩 **Categories:**
 
@@ -49,11 +87,20 @@ It contains categorized mod IDs based on their intended usage:
 The `mods-database.json` file is:
 
 - 🗓️ **Automatically updated** every 24 hours
-- 🔐 **Not overwritten** if you modify it manually
+- 🔐 **Not overwritten** if you modify it manually (hash-based detection)
 - 📦 **Fallback to built-in version** if no valid file is available
+
+The `mods-database-override.json` file is:
+
+- 🛡️ **Never modified automatically** - completely safe for your custom changes
+- 🎯 **Takes priority** over entries in `mods-database.json`
+- 📝 **Auto-created with examples** on first run
 
 ✨ Thanks to this system, your modpack can stay up to date **without needing a full mod update**!
 No more waiting for a new release just to fix mod compatibility!
+
+💡 **Best Practice:** Always use the override file for custom classifications instead of editing the
+main database.
 
 ## 🛠️ Configuration File: `config.toml`
 
