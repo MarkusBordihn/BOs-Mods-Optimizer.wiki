@@ -86,7 +86,7 @@ Use this file to override or add custom mod classifications:
 
 The `mods-database.json` file is:
 
-- 🗓️ **Automatically updated** every 24 hours
+- 🗓️ **Automatically updated** every 48 hours
 - 🔐 **Not overwritten** if you modify it manually (hash-based detection)
 - 📦 **Fallback to built-in version** if no valid file is available
 
@@ -126,7 +126,7 @@ allowRemoteDatabase = "true"
 ```
 
 * `allowRemoteDatabase = "true"`:
-  Allows daily download of the latest mod classification database.
+  Allows periodic download of the latest mod classification database.
 
 ### 🐞 `[Debug]`
 
